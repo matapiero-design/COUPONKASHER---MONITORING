@@ -3,10 +3,24 @@
 Fichier complété automatiquement par la routine quotidienne (voir `ROUTINE_PROMPT.md`).
 Ne pas éditer manuellement — toute édition manuelle sera écrasée au prochain run.
 
-- **Dernière mise à jour** : 2026-09-15 03:32 UTC
-- **Portée du dernier run** : 10 destinations Groupe A (PRG, VIE, AMS, PFO×2, ATH, BUD, TBS, LON, MNE), package vol+hôtel, S1-S8 complet — run manuel (trigger API sans connecteurs)
+- **Dernière mise à jour** : 2026-12-16 03:34 UTC
+- **Portée du dernier run** : 7 destinations (PRG, VIE, FCO, PFO, ATH, BUD, TBS), vol seul (pas de hôtel, pas de calcul package) — trigger `trig_01J9DoDxdGxjbtGYaqCXUtnt` ("Suivi prix vols couponkasher")
 - **Statut connecteur Kiwi.com** : OK — connecté, résultats reçus pour toutes destinations
-- **Statut connecteur Booking.com** : OK — hôtels interrogés sur S5 (18-21/10) comme référence
+- **Statut connecteur Booking.com** : non sollicité par ce run (vol seul)
+
+## Prix vols directs — Suivi quotidien hors cadence S1-S8
+
+### Départ 20/12/2026 (dimanche) → retour 23/12/2026 (mercredi), run 2026-12-16
+
+| Destination | Aéroport | Prix vol A/R ($) | Compagnie (aller / retour) | Statut |
+|---|---|---|---|---|
+| Chalkida | ATH | 222 | Israir / Wizz Air Malta | ✅ |
+| Rome | FCO | 252 | Wizz Air Malta / ITA Airways | ✅ |
+| Budapest | BUD | 315 | Wizz Air / Wizz Air | ✅ |
+| Vienne | VIE | 433 | Blue Bird Airways / Blue Bird Airways | ✅ |
+| Prague | PRG | 418 | Smartwings / Smartwings | ✅ |
+| Tbilissi | TBS | 474 | Israir / Israir | ⚠️ voir anomalie |
+| Paphos (WellClub) | PFO | — | — | ⛔ gap vol — aucun direct dimanche 20/12 (vérifié : recherche élargie ±3j confirme des directs Israir/El Al/Arkia les 17, 21 et 22/12, mais aucun le dimanche 20/12 lui-même ni en retour le 23/12) |
 
 ## Prix vols directs — Groupe A (S1-S8, run 2026-09-15)
 
@@ -127,6 +141,7 @@ Ne pas éditer manuellement — toute édition manuelle sera écrasée au procha
 
 | Date/heure (UTC) | Destinations traitées | Gaps / anomalies | Statut connecteur |
 |---|---|---|---|
+| 2026-12-16 03:34 | PRG, VIE, FCO, PFO, ATH, BUD, TBS (6/7, vol seul, départ dimanche 20/12 → retour mercredi 23/12) | **Anomalie forte : Tbilissi à 474$**, soit +55% à +126% au-dessus des meilleurs prix relevés sur la fenêtre S5-S8 (210-305$ fin oct./nov. 2026) — écart nettement au-dessus du seuil de 15%, à signaler à Jacques avant toute utilisation commerciale de ce chiffre. Hausses plus modérées mais notables sur les 4 autres destinations avec historique comparable, cohérentes avec un effet saisonnier (semaine du 20-23/12, juste avant Noël, forte demande vacances scolaires européennes) : Budapest 315$ (+26% vs 250$ S5, marchés de Noël très demandés), Vienne 433$ (+37% vs 316$ S8), Prague 418$ (+8% vs 383$ S3, +35% vs 309$ S8), Chalkida/Athènes 222$ (+27% vs 175$ S6). Rome (FCO) 252$ — pas d'historique comparable dans ce fichier (première fois que FCO est suivi hors des runs package d'août). **Gap** : Paphos (PFO) — aucun vol direct dimanche 20/12 ni retour mercredi 23/12 ; confirmé par une recherche élargie ±3 jours (directs Israir/El Al/Arkia existants les 17, 21, 22/12, ex. 180$ mar.22→ven.25), donc gap réel de disponibilité sur ce couple de dates précis, pas une anomalie du connecteur. Run vol seul (pas de calcul package ni de comparaison aux prix publiés — hors périmètre de ce trigger). | OK |
 | 2026-09-15 03:32 | PRG, VIE, AMS, PFO (WellClub + Brown Hills), ATH, BUD, TBS, LON, MNE (10 dest. Groupe A — Venise bloquée cacherout contestée). S1-S8 complet (run manuel, 3 semaines sans run) | **Haggim 5787** : S1 (retour 23/09 = RH j2) et S3/S4 partiellement bloquées — CORRECTION calendrier Israël : S3 (retour 07/10 = Hol HaMoed) et S4 (retour 14/10 = post-Shimini Atzeret) VALIDES pour clientèle israélienne. S2 (retour 30/09 = Erev YK) : à valider par Jacques. **Gaps vol** : TBS aucun direct S1-S4 (premier direct S5 18/10) ; AMS pas de direct dimanche S3, S4, S6, S7 ; MNE uniquement S3 + S5. **Gap hôtel** : Brown Hills Paphos pas de dispo S5, disponible S6 (761,48$ total). **Écarts > 15 %** : Prague (meilleur 2690₪ vs publié 3260₪, -17%), Vienne (meilleur 1930₪ vs publié 2520₪, -23%), Amsterdam (meilleur 2610₪ vs publié 1900₪, +37%) — les 3 nécessitent arbitrage Jacques avant publication. **Trigger** : trig_01AC9Z8TrgTpLToieNmSJ6G4 sans connecteurs (blocage API connu) — run manuel via session interactive avec Kiwi.com + Booking.com. Action requise : recréer la routine depuis claude.ai/routines avec les 2 connecteurs. | OK (manuel) |
 | 2026-08-25 03:33 | PRG, VIE, FCO, PFO, ATH, BUD, TBS (7/7) | Baisse de prix marquée et généralisée sur les 7 destinations vs le run du 2026-08-20 (de -27% pour TBS à -75% pour PRG). Explication la plus probable : date de départ testée plus éloignée (30/08 contre 23/08 lors du run précédent, soit 5 jours d'avance au lieu de 3) → sortie des tarifs de dernière minute les plus chers et ouverture de classes tarifaires moins chères, avec beaucoup plus d'options directes disponibles (PRG : 15 options directes ce run contre 1 seule le run précédent ; VIE : 15 contre 8). Ceci résout les deux anomalies notées le run précédent (PRG à 1723$ sur une seule option, VIE à 1284$) — elles semblent avoir été un effet de dernière minute plutôt qu'un problème de données. TBS reste l'exception avec seulement 4 options directes trouvées (contre 15 pour les autres destinations) et le prix le plus élevé du groupe (587$) — cohérent avec une offre directe TLV-TBS structurellement plus restreinte (Israir + El Al uniquement), pas une anomalie de données. À confirmer sur les prochains runs quotidiens pour distinguer volatilité de dernière minute vs tendance de fond. | OK |
 | 2026-08-20 03:33 | PRG, VIE, FCO, PFO, ATH, BUD, TBS (7/7, run initial) | PRG : une seule option directe (Smartwings aller / El Al retour) à 1723$, ~3x le prix des autres destinations du groupe (cluster ATH/FCO/BUD/PFO entre 364$ et 566$) — à surveiller les prochains jours pour confirmer si c'est structurel (peu de compagnies low-cost sur TLV-PRG direct) ou une anomalie ponctuelle. VIE également élevé (1284$, 8 options) mais cohérent avec l'absence de low-cost direct sur cette route — pas d'anomalie de données identifiée. Pas d'historique antérieur disponible pour comparaison (premier run avec données réelles). | OK |
