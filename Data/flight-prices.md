@@ -3,10 +3,32 @@
 Fichier complété automatiquement par la routine quotidienne (voir `ROUTINE_PROMPT.md`).
 Ne pas éditer manuellement — toute édition manuelle sera écrasée au prochain run.
 
-- **Dernière mise à jour** : 2026-09-15 03:32 UTC
-- **Portée du dernier run** : 10 destinations Groupe A (PRG, VIE, AMS, PFO×2, ATH, BUD, TBS, LON, MNE), package vol+hôtel, S1-S8 complet — run manuel (trigger API sans connecteurs)
-- **Statut connecteur Kiwi.com** : OK — connecté, résultats reçus pour toutes destinations
-- **Statut connecteur Booking.com** : OK — hôtels interrogés sur S5 (18-21/10) comme référence
+- **Dernière mise à jour** : 2026-12-28 03:34 UTC
+- **Portée du dernier run** : 7 destinations (PRG, VIE, FCO, PFO, ATH, BUD, TBS), vol seul (pas de package), fenêtre unique dimanche 03/01/2027 → mercredi 06/01/2027 (3 nuits) — run automatisé via routine "Suivi prix vols couponkasher"
+- **Statut connecteur Kiwi.com** : OK — connecté, résultats reçus pour 6/7 destinations (gap PFO sur cette semaine précise, voir ci-dessous)
+- **Statut connecteur Booking.com** : non interrogé ce run (vol seul, pas de calcul de package)
+
+## Prix vols directs — run 2026-12-28 (semaine du 03-06/01/2027)
+
+### Départ dimanche 03/01/2027 → retour mercredi 06/01/2027 (3 nuits)
+
+| Destination | Aéroport | Prix vol A/R ($) | Compagnies | Statut |
+|---|---|---|---|---|
+| Budapest | BUD | 165 | Wizz Air (A/R) | ✅ meilleur prix Budapest jamais enregistré (record précédent : 142) |
+| Chalkida/Athènes | ATH | 170 | Blue Bird Airways (A/R) | ✅ |
+| Rome | FCO | 200 | Israir / Wizz Air Malta | ✅ |
+| Vienne | VIE | 294 | Blue Bird Airways (A/R) | ✅ |
+| Tbilissi | TBS | 425 | Arkia (A/R) | ⚠️ le plus cher jamais enregistré sur TBS (record précédent : 592 en config horaire différente, mais nettement au-dessus de la fourchette habituelle 210-305) |
+| Prague | PRG | 506 | TUS Airways / Smartwings | ⚠️ +58 % vs dernière référence comparable (321$, S5 18/10) |
+| Paphos (WellClub) | PFO | — | — | ⛔ **aucun direct TLV-PFO le dimanche 03/01** — repli lundi 04/01 → jeudi 07/01 (3 nuits) : **169$** (El Al aller / Arkia retour), confirmé par recherche élargie ±7j |
+
+**Anomalies signalées** :
+- **PFO — gap dimanche** : comme sur plusieurs semaines précédentes (S1, S3), aucun vol direct TLV-PFO ne part un dimanche sur cette fenêtre. Repli lundi→jeudi disponible à 169$, cohérent avec les prix PFO habituels (151-186$). Pas un problème de prix, un problème de jour de la semaine.
+- **TBS à 425$** : nettement au-dessus de la fourchette observée depuis septembre (210-305$ sur S5-S8). Plausiblement lié à la demande post-nouvel an (retour du 3 janvier). À confirmer sur les prochains jours avant d'y voir une tendance plutôt qu'un pic ponctuel.
+- **PRG à 506$** : +58 % vs la référence S5 (321$, 18/10/2026). Reste dans la fourchette déjà vue par le passé (317-599$ selon les semaines), donc pas aberrant, mais à signaler car l'écart dépasse le seuil de 15 % mentionné dans les règles du projet (alerte à signaler, pas un blocage).
+- **BUD à 165$** : à l'inverse, le meilleur prix Budapest jamais enregistré (record précédent 142$ sur S8 08/11). Bonne nouvelle, mentionné pour mémoire.
+- Aucun vol avec escale retenu (tous les résultats ci-dessus sont 0 escale, conformément à la règle vols directs uniquement). Aucun départ/retour un samedi.
+- Ce run ne calcule pas de prix package (pas de connecteur Booking.com dans son périmètre) : ces chiffres sont des prix vol seul, à ne pas confondre avec `Data/package-prices.md`.
 
 ## Prix vols directs — Groupe A (S1-S8, run 2026-09-15)
 
@@ -127,6 +149,7 @@ Ne pas éditer manuellement — toute édition manuelle sera écrasée au procha
 
 | Date/heure (UTC) | Destinations traitées | Gaps / anomalies | Statut connecteur |
 |---|---|---|---|
+| 2026-12-28 03:34 | PRG, VIE, FCO, PFO, ATH, BUD, TBS (7/7), vol seul, dimanche 03/01/2027 → mercredi 06/01/2027 (3 nuits) — run automatisé routine "Suivi prix vols couponkasher" | **Gap** : PFO aucun direct dimanche sur cette fenêtre, repli lundi 04/01→jeudi 07/01 à 169$ (cohérent avec la fourchette habituelle). **Écarts à signaler (>15%)** : TBS à 425$ (le plus haut enregistré depuis septembre, fourchette habituelle 210-305$, probable demande post-nouvel an à confirmer) ; PRG à 506$ (+58% vs référence S5 321$, mais dans la fourchette déjà vue 317-599$). BUD à 165$, meilleur prix jamais enregistré (record précédent 142$). Aucune escale, aucun samedi. Vol seul uniquement, pas de calcul package (hors périmètre Booking.com de cette routine). | OK (Kiwi.com ; Booking.com non interrogé, hors périmètre) |
 | 2026-09-15 03:32 | PRG, VIE, AMS, PFO (WellClub + Brown Hills), ATH, BUD, TBS, LON, MNE (10 dest. Groupe A — Venise bloquée cacherout contestée). S1-S8 complet (run manuel, 3 semaines sans run) | **Haggim 5787** : S1 (retour 23/09 = RH j2) et S3/S4 partiellement bloquées — CORRECTION calendrier Israël : S3 (retour 07/10 = Hol HaMoed) et S4 (retour 14/10 = post-Shimini Atzeret) VALIDES pour clientèle israélienne. S2 (retour 30/09 = Erev YK) : à valider par Jacques. **Gaps vol** : TBS aucun direct S1-S4 (premier direct S5 18/10) ; AMS pas de direct dimanche S3, S4, S6, S7 ; MNE uniquement S3 + S5. **Gap hôtel** : Brown Hills Paphos pas de dispo S5, disponible S6 (761,48$ total). **Écarts > 15 %** : Prague (meilleur 2690₪ vs publié 3260₪, -17%), Vienne (meilleur 1930₪ vs publié 2520₪, -23%), Amsterdam (meilleur 2610₪ vs publié 1900₪, +37%) — les 3 nécessitent arbitrage Jacques avant publication. **Trigger** : trig_01AC9Z8TrgTpLToieNmSJ6G4 sans connecteurs (blocage API connu) — run manuel via session interactive avec Kiwi.com + Booking.com. Action requise : recréer la routine depuis claude.ai/routines avec les 2 connecteurs. | OK (manuel) |
 | 2026-08-25 03:33 | PRG, VIE, FCO, PFO, ATH, BUD, TBS (7/7) | Baisse de prix marquée et généralisée sur les 7 destinations vs le run du 2026-08-20 (de -27% pour TBS à -75% pour PRG). Explication la plus probable : date de départ testée plus éloignée (30/08 contre 23/08 lors du run précédent, soit 5 jours d'avance au lieu de 3) → sortie des tarifs de dernière minute les plus chers et ouverture de classes tarifaires moins chères, avec beaucoup plus d'options directes disponibles (PRG : 15 options directes ce run contre 1 seule le run précédent ; VIE : 15 contre 8). Ceci résout les deux anomalies notées le run précédent (PRG à 1723$ sur une seule option, VIE à 1284$) — elles semblent avoir été un effet de dernière minute plutôt qu'un problème de données. TBS reste l'exception avec seulement 4 options directes trouvées (contre 15 pour les autres destinations) et le prix le plus élevé du groupe (587$) — cohérent avec une offre directe TLV-TBS structurellement plus restreinte (Israir + El Al uniquement), pas une anomalie de données. À confirmer sur les prochains runs quotidiens pour distinguer volatilité de dernière minute vs tendance de fond. | OK |
 | 2026-08-20 03:33 | PRG, VIE, FCO, PFO, ATH, BUD, TBS (7/7, run initial) | PRG : une seule option directe (Smartwings aller / El Al retour) à 1723$, ~3x le prix des autres destinations du groupe (cluster ATH/FCO/BUD/PFO entre 364$ et 566$) — à surveiller les prochains jours pour confirmer si c'est structurel (peu de compagnies low-cost sur TLV-PRG direct) ou une anomalie ponctuelle. VIE également élevé (1284$, 8 options) mais cohérent avec l'absence de low-cost direct sur cette route — pas d'anomalie de données identifiée. Pas d'historique antérieur disponible pour comparaison (premier run avec données réelles). | OK |
